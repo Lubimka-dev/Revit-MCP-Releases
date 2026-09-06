@@ -15,6 +15,8 @@ Connect Revit to AI assistants through natural conversation. Edit models, famili
 
 Works with Claude and other leading AI assistants, running entirely on your own computer — Revit 2024.
 
+RevitMCP's server runs inside Revit itself, so Revit needs to be open (with a project loaded) before your AI assistant can connect to it.
+
 ## Support
 
 Questions, installation help, or feedback: **lubimka.gmail@gmail.com**
