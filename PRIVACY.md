@@ -1,13 +1,13 @@
 # BIM MCP Connect Privacy Policy
 
-**Effective:** 2026-11-28 (previous version: 2026-09-05)
+**Effective:** 2026-12-18 (previous version: 2026-11-28)
 **Applies to:** BIM MCP Connect add-in for Autodesk Revit (formerly named RevitMCP)
 **Contact:** lubimka.gmail@gmail.com
 
 ## Plain-language summary
 
 - BIM MCP Connect runs entirely on your own computer. It does not have its own server, and it does not collect, store, or transmit your Revit model data.
-- The only outside communication is (a) the AI assistant you connect it to (e.g. Claude or ChatGPT), which you control directly, (b) Autodesk sign-in and Autodesk's own entitlement check, used only to confirm you have an active BIM MCP Connect subscription, and (c) a small update check against a public GitHub release feed.
+- The only outside communication is (a) the AI assistant you connect it to (e.g. Claude or ChatGPT), which you control directly, (b) Autodesk sign-in and Autodesk's own entitlement check, used only to confirm you have an active BIM MCP Connect subscription, and (c) a small check for a newer version number against a public GitHub release feed.
 - We do not run analytics, do not show ads, and do not sell or share data with anyone.
 
 ## 1. What BIM MCP Connect Is
@@ -16,7 +16,19 @@ BIM MCP Connect is an add-in for Autodesk Revit. It runs a small server on your 
 
 There is no BIM MCP Connect-operated backend server. Every action - reading a wall's parameters, placing a family, editing a schedule - happens directly between your Revit session and your AI client, on your own machine.
 
-## 2. Data We Do Not Collect
+## 2. What the Add-in Collects and How It Is Used
+
+BIM MCP Connect has no server of its own, so nothing below is sent to us. The add-in handles these items, all on your own computer unless stated otherwise:
+
+| Item | Where it is kept | What it is used for |
+|---|---|---|
+| **Autodesk sign-in token** (an OAuth refresh token) | `%LOCALAPPDATA%\RevitMCP\refresh_token.dat`, encrypted with Windows data protection so only your Windows account can read it | Renewing your Autodesk sign-in in the background, so the subscription check (Section 4) runs without asking you to sign in again |
+| **Subscription data**: your Autodesk account ID and the last check result (active / not active, and when it was checked) | The account ID is sent only to Autodesk with each check. The result is kept in `%LOCALAPPDATA%\RevitMCP\entitlement_cache.dat`, encrypted the same way | Turning the add-in's tools on or off according to your BIM MCP Connect subscription |
+| **Local log** (`%APPDATA%\Autodesk\Revit\Addins\RevitMCP.log`) | Your computer only | Troubleshooting: start-up events, which tools were called, the names of their parameters, whether they succeeded, and technical error details. It does not record parameter values, model data or script text. Versions before 1.1.3 did record tool inputs, so an existing log may still contain them; delete the file if you do not want to keep it. |
+| **Connection secret** (`%LOCALAPPDATA%\RevitMCP\session-<port>.token`) | Your computer only; replaced each time Revit starts and deleted when it closes | Letting only programs run by your Windows account reach the add-in |
+| **Instance list and settings** (`%LOCALAPPDATA%\RevitMCP\instances.json`, `policy.json`) | Your computer only | Telling several open Revit windows apart, and your own safety settings |
+
+These files never leave your machine unless you choose to share them. The "Send logs" link in the MCP Status window opens a GitHub page in your browser with the end of the log pre-filled; nothing is sent until you review it and submit it there, and what you submit is public.
 
 BIM MCP Connect does not:
 
@@ -24,8 +36,6 @@ BIM MCP Connect does not:
 - Collect usage analytics, telemetry, or crash reports.
 - Show advertising.
 - Sell, rent, or share any data with third parties for marketing purposes.
-
-A local log file and a local list of running instances are written to your own computer for diagnostic purposes (troubleshooting which Revit session is connected to which port). These files never leave your machine unless you choose to share them yourself, for example when asking for support.
 
 ## 3. Your AI Assistant (e.g. Claude or ChatGPT)
 
@@ -51,30 +61,42 @@ Autodesk's handling of your account and sign-in data is governed by [Autodesk's 
 
 Each time Revit starts, BIM MCP Connect makes one unauthenticated, anonymous request to a public GitHub release feed ([`Lubimka-dev/Revit-MCP-Releases`](https://github.com/Lubimka-dev/Revit-MCP-Releases)) to see whether a newer version is available. This request contains no personal data, no account information, and no model or usage data - it is a plain, anonymous check of the latest published version number.
 
-If a newer version is found, the installer is downloaded to a temporary folder on your own computer and installed automatically the next time you close Revit. Nothing is installed without a newer version actually being available, and the update check never blocks or delays Revit's startup.
+If a newer version exists, the add-in shows a notice in the MCP Status window. It does not download or install anything; new versions are obtained from the Autodesk App Store.
 
 ## 6. Data Retention & Your Choices
 
-**What's retained, and for how long:** we don't retain anything on a BIM MCP Connect-operated server, because none exists. On your own computer: the encrypted sign-in session and the last subscription-check result (Section 4) stay until you sign out of Autodesk, revoke access, delete them or uninstall the add-in; the local log file and instance list (Section 2) persist only until you delete them or uninstall the add-in; a downloaded update installer (Section 5) is removed once it finishes installing.
+**What's retained, and for how long:** we don't retain anything on a BIM MCP Connect-operated server, because none exists. On your own computer: the encrypted sign-in session and the last subscription-check result (Section 4) stay until you revoke access or delete them (a rejected session is deleted automatically); the local log file and instance list (Section 2) stay until you delete them. Uninstalling the add-in removes the program files but not these data files.
 
 **How to revoke access or delete data:**
 
 - **Autodesk sign-in:** revoke the add-in's access at any time from your Autodesk Account security settings at [myaccount.autodesk.com](https://myaccount.autodesk.com).
-- **Local files:** delete `%APPDATA%\Autodesk\Revit\Addins\RevitMCP.log` and the `%LOCALAPPDATA%\RevitMCP\` folder (it holds the encrypted sign-in session, the last check result and the instance list) yourself, or simply uninstall the add-in. These internal file and folder names were kept from the add-in's former name, RevitMCP.
+- **Local files:** delete `%APPDATA%\Autodesk\Revit\Addins\RevitMCP.log` and the `%LOCALAPPDATA%\RevitMCP\` folder (it holds the encrypted sign-in session, the last check result and the instance list) yourself; uninstalling the add-in does not remove them. These internal file and folder names were kept from the add-in's former name, RevitMCP.
 - **AI conversation data:** managed directly through your AI provider's own account and data controls, since BIM MCP Connect never stores that content itself.
 - **Anything not covered above:** email us at [lubimka.gmail@gmail.com](mailto:lubimka.gmail@gmail.com) and we'll help directly.
 
-## 7. Children's Privacy
+## 7. International Data Transfers
+
+We operate no server and receive none of this data ourselves. The services the add-in contacts may process data outside your country, including in the United States:
+
+- **Autodesk** receives your sign-in and subscription-check requests (your Autodesk account ID and IP address).
+- **GitHub** receives the version check (your IP address and the add-in's name).
+- **Your AI provider** receives whatever your AI assistant reads from the model through the add-in. You choose the provider and what to ask.
+
+Each handles that data, including any cross-border transfer, under its own privacy policy.
+
+## 8. Children's Privacy
 
 BIM MCP Connect is a professional tool for architecture, engineering, and construction workflows and is not directed at children. We do not knowingly collect data from children.
 
-## 8. Changes to This Policy
+## 9. Changes to This Policy
 
 If this policy changes, we'll update the effective date above and note the change in the product's release notes. Continued use of BIM MCP Connect after a change means you accept the updated policy.
 
+Version 1.1.3: the add-in no longer downloads or installs updates, the local log no longer records tool inputs, Section 2 now lists everything the add-in collects (including the sign-in token and subscription data) and how it is used, and Section 7 covers international transfers.
+
 2026-11-28: the add-in was renamed from RevitMCP to BIM MCP Connect, and Section 4 now describes how the sign-in session is kept and re-checked in the background (in place since version 1.1.0). No new data is collected.
 
-## 9. Contact
+## 10. Contact
 
 Questions about this policy or how BIM MCP Connect handles data: **lubimka.gmail@gmail.com**
 
